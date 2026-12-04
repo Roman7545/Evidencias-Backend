@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica BEM y Variables CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+    <!-- Bloque: Header -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__logo">Practica Servicio</h1>
+            
+            <!-- Bloque independiente: Navegación -->
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#inicio" class="nav__link nav__link--active">Inicio</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#proyectos" class="nav__link">Proyectos</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contacto" class="nav__link">Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bloque: Contenido Principal -->
+    <main class="main">
+        <section class="catalog">
+            <h2 class="catalog__title">Arquitectura CSS Moderna</h2>
+            <p class="catalog__subtitle">Implementación de componentes modulares con BEM y Custom Properties.</p>
+
+            <div class="catalog__grid">
+                
+                <!-- Bloque: Tarjeta (Card) -->
+                <article class="card">
+                    <div class="card__header">
+                        <span class="card__badge">Metodología</span>
+                        <h3 class="card__title">Nomenclatura BEM</h3>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__description">
+                            Divide la interfaz de usuario en bloques independientes, elementos internos y modificadores de estado para mantener un código escalable y sin conflictos de especificidad.
+                        </p>
+                    </div>
+                    <div class="card__footer">
+                        <!-- Bloque: Botón con modificadores -->
+                        <button class="button button--primary">Ver documentación</button>
+                        <button class="button button--secondary">Código fuente</button>
+                    </div>
+                </article>
+
+                <!-- Segunda Tarjeta con modificador -->
+                <article class="card card--highlighted">
+                    <div class="card__header">
+                        <span class="card__badge card__badge--accent">CSS3</span>
+                        <h3 class="card__title">Variables Nativas</h3>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__description">
+                            Almacena valores reutilizables como paletas de colores, escalas tipográficas y espaciados directamente en el navegador mediante :root y la función var().
+                        </p>
+                    </div>
+                    <div class="card__footer">
+                        <button class="button button--primary">Explorar ejemplos</button>
+                        <button class="button button--secondary">Guardar</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

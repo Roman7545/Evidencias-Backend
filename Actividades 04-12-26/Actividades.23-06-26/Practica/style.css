@@ -1,0 +1,154 @@
+/* Regla global obligatoria de la práctica */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.5;
+    padding-bottom: 3rem;
+}
+
+.encabezado {
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.encabezado h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.contenedor {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.seccion {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.seccion h2 {
+    font-size: 1.25rem;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.4rem;
+}
+
+.descripcion {
+    margin-bottom: 1.25rem;
+    color: #475569;
+}
+
+/* =========================================
+   COMPARATIVA: content-box vs border-box
+   ========================================= */
+.comparativa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.caja {
+    width: 300px;
+    height: 155px;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+/* Sobrescribimos la regla global solo en esta caja para demostrar la diferencia */
+.caja--content-box {
+    box-sizing: content-box;
+    background-color: #fee2e2;
+    border: 8px solid #dc2626;
+    color: #7f1d1d;
+}
+
+/* Hereda border-box de la regla global */
+.caja--border-box {
+    box-sizing: border-box;
+    background-color: #dbeafe;
+    border: 8px solid #2563eb;
+    color: #1e3a8a;
+}
+
+/* =========================================
+   TRES CAJAS CON DIFERENTES TAMAÑOS Y ESTILOS
+   ========================================= */
+.galeria-cajas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+}
+
+.caja-ejemplo {
+    border-radius: 8px;
+}
+
+.caja-ejemplo h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.caja-ejemplo p {
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+}
+
+/* Caja 1: Pequeña */
+.caja-ejemplo--pequena {
+    width: 220px;
+    min-height: 160px;
+    padding: 15px;
+    border: 3px solid #059669;
+    background-color: #d1fae5;
+    color: #064e3b;
+}
+
+/* Caja 2: Mediana */
+.caja-ejemplo--mediana {
+    width: 320px;
+    min-height: 180px;
+    padding: 30px;
+    border: 6px dashed #d97706;
+    background-color: #fef3c7;
+    color: #78350f;
+}
+
+/* Caja 3: Grande */
+.caja-ejemplo--grande {
+    width: 420px;
+    min-height: 200px;
+    padding: 40px;
+    border: 10px double #7c3aed;
+    background-color: #ede9fe;
+    color: #4c1d95;
+}
+
+/* =========================================
+   EXPLICACIÓN DE DIFERENCIAS OBSERVADAS
+   ========================================= */
+.explicacion ul {
+    padding-left: 1.5rem;
+    color: #334155;
+}
+
+.explicacion li {
+    margin-bottom: 0.6rem;
+}

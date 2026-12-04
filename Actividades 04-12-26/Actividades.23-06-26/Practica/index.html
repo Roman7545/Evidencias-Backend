@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica: box-sizing en CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>Práctica: Funcionamiento de <code>box-sizing</code> en CSS</h1>
+        <p>Comparativa visual del cálculo de dimensiones con <code>padding</code> y <code>border</code>.</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Sección 1: Comparativa directa -->
+        <section class="seccion">
+            <h2>1. Comparativa: <code>content-box</code> vs <code>border-box</code></h2>
+            <p class="descripcion">
+                Ambas cajas tienen exactamente las mismas propiedades: <strong>width: 300px</strong>, 
+                <strong>height: 155px</strong>, <strong>padding: 25px</strong> y <strong>border: 8px</strong>.
+            </p>
+
+            <div class="comparativa">
+                <!-- Caja 1: content-box -->
+                <div class="caja caja--content-box">
+                    <h3>Caja 1: content-box</h3>
+                    <p>Ancho declarado: 300px</p>
+                    <p><strong>Ancho real en pantalla: 366px</strong></p>
+                    <small>(300 + 50 de padding + 16 de borde)</small>
+                </div>
+
+                <!-- Caja 2: border-box -->
+                <div class="caja caja--border-box">
+                    <h3>Caja 2: border-box</h3>
+                    <p>Ancho declarado: 300px</p>
+                    <p><strong>Ancho real en pantalla: 300px</strong></p>
+                    <small>(Padding y borde incluidos adentro)</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Tres cajas con diferentes tamaños y estilos usando la regla global border-box -->
+        <section class="seccion">
+            <h2>2. Cajas con diferentes tamaños y estilos (Regla Global <code>border-box</code>)</h2>
+
+            <div class="galeria-cajas">
+                <div class="caja-ejemplo caja-ejemplo--pequena">
+                    <h3>Caja Pequeña</h3>
+                    <p>Width: 220px | Padding: 15px | Border: 3px</p>
+                    <p>Mantiene exactamente 220px totales.</p>
+                </div>
+
+                <div class="caja-ejemplo caja-ejemplo--mediana">
+                    <h3>Caja Mediana</h3>
+                    <p>Width: 320px | Padding: 30px | Border: 6px</p>
+                    <p>Aunque tiene el doble de padding y borde, su ancho exterior sigue siendo 320px.</p>
+                </div>
+
+                <div class="caja-ejemplo caja-ejemplo--grande">
+                    <h3>Caja Grande</h3>
+                    <p>Width: 420px | Padding: 40px | Border: 10px</p>
+                    <p>Ideal para contenedores principales sin riesgo de desbordamiento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Explicación breve de las diferencias observadas -->
+        <section class="seccion explicacion">
+            <h2>3. Diferencias observadas</h2>
+            <ul>
+                <li>
+                    <strong>En <code>content-box</code>:</strong> El navegador toma los <code>300px</code> únicamente para el texto interno y suma por fuera los <code>25px</code> de padding izquierdo/derecho y los <code>8px</code> de borde izquierdo/derecho, haciendo que la caja crezca a <code>366px</code>.
+                </li>
+                <li>
+                    <strong>En <code>border-box</code>:</strong> Gracias a la regla global <code>* { box-sizing: border-box; }</code>, todas las cajas respetan estrictamente el <code>width</code> y <code>height</code> asignados; el padding y el borde se absorben hacia el interior sin alterar el tamaño externo.
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* =========================================
+   1. VARIABLES NATIVAS DE CSS (:root)
+   ========================================= */
+:root {
+    /* Paleta de colores */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-secondary: #e2e8f0;
+    --color-secondary-hover: #cbd5e1;
+    --color-accent: #0ea5e9;
+    --color-bg-page: #f8fafc;
+    --color-bg-surface: #ffffff;
+    --color-text-main: #0f172a;
+    --color-text-muted: #475569;
+    --color-text-light: #ffffff;
+    --color-border: #e2e8f0;
+
+    /* Tipografía y tamaños de fuente */
+    --font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;    /* 12px */
+    --font-size-sm: 0.875rem;   /* 14px */
+    --font-size-base: 1rem;     /* 16px */
+    --font-size-lg: 1.25rem;    /* 20px */
+    --font-size-xl: 1.75rem;    /* 28px */
+
+    /* Espaciados (márgenes y paddings) */
+    --space-xs: 0.5rem;         /* 8px */
+    --space-sm: 1rem;           /* 16px */
+    --space-md: 1.5rem;         /* 24px */
+    --space-lg: 2rem;           /* 32px */
+    --space-xl: 3rem;           /* 48px */
+
+    /* Bordes y radios */
+    --border-width: 1px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 9999px;
+}
+
+/* =========================================
+   2. RESET Y BLOQUE PAGE
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.page {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-main);
+    line-height: 1.6;
+}
+
+/* =========================================
+   3. BLOQUE: HEADER
+   ========================================= */
+.header {
+    background-color: var(--color-bg-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+}
+
+.header__container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.header__logo {
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* =========================================
+   4. BLOQUE: NAV (Menú de navegación)
+   ========================================= */
+.nav__list {
+    list-style: none;
+    display: flex;
+    gap: var(--space-md);
+}
+
+.nav__link {
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.nav__link:hover {
+    color: var(--color-primary);
+    background-color: var(--color-bg-page);
+}
+
+/* Modificador de enlace activo */
+.nav__link--active {
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+    font-weight: 600;
+}
+
+/* =========================================
+   5. BLOQUES: MAIN Y CATALOG
+   ========================================= */
+.main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.catalog__title {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-xs);
+}
+
+.catalog__subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-lg);
+}
+
+.catalog__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-md);
+}
+
+/* =========================================
+   6. BLOQUE: CARD (Tarjeta)
+   ========================================= */
+.card {
+    background-color: var(--color-bg-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Modificador de tarjeta destacada */
+.card--highlighted {
+    border-color: var(--color-primary);
+    border-width: 2px;
+}
+
+.card__header {
+    margin-bottom: var(--space-sm);
+}
+
+.card__badge {
+    display: inline-block;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: var(--color-secondary);
+    color: var(--color-text-muted);
+    padding: 0.25rem var(--space-xs);
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-xs);
+}
+
+/* Modificador de insignia */
+.card__badge--accent {
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+}
+
+.card__title {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-main);
+}
+
+.card__body {
+    margin-bottom: var(--space-md);
+}
+
+.card__description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.card__footer {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   7. BLOQUE: BUTTON (Botón y modificadores)
+   ========================================= */
+.button {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Modificador Primario */
+.button--primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.button--primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Modificador Secundario */
+.button--secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-text-main);
+}
+
+.button--secondary:hover {
+    background-color: var(--color-secondary-hover);
+}
